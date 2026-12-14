@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html data-site="advfab" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>AdvFab 现场快照 · Advanced Fabrics</title>
+<meta content="Advanced Fabric 真实证据的公开视图，保护隐私：只包含计数、状态和哈希标识。" name="description"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="#f7f9fc" media="(prefers-color-scheme: light)" name="theme-color"/>
+<meta content="#07111d" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="AdvFab 现场快照 · Advanced Fabrics" property="og:title"/>
+<meta content="Advanced Fabric 真实证据的公开视图，保护隐私：只包含计数、状态和哈希标识。" property="og:description"/>
+<meta content="https://advfab.org/zh-CN/snapshot/" property="og:url"/>
+<meta content="website" property="og:type"/>
+<meta content="AdvFab" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<link href="https://advfab.org/zh-CN/snapshot/" rel="canonical"/>
+<link href="https://advfab.org/snapshot/" hreflang="en" rel="alternate"/>
+<link href="https://advfab.org/zh-CN/snapshot/" hreflang="zh-CN" rel="alternate"/>
+<link href="https://advfab.org/snapshot/" hreflang="x-default" rel="alternate"/>
+<link href="https://advfab.org/sitemap.xml" rel="sitemap" title="Sitemap" type="application/xml"/>
+<link href="/mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="/wiki/wiki.css?v=20261214-theme-2" rel="stylesheet"/>
+<link href="https://brand-assets.re8ch.com/dist/current/re8ch-navigator.css" rel="stylesheet"/>
+<link href="https://brand-assets.re8ch.com/dist/current/re8ch-footer.css" rel="stylesheet"/>
+<script src="/boot.js?v=20261214-theme-2"></script>
+<script defer="" src="https://brand-assets.re8ch.com/dist/current/re8ch-navigator.js"></script>
+<script defer="" src="https://brand-assets.re8ch.com/dist/current/re8ch-footer.js"></script>
+<script defer="" src="/site.js?v=20261214-theme-2"></script>
+<script defer="" src="/wiki/wiki.js?v=20261214-theme-2"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "AdvFab 现场快照 · Advanced Fabrics", "description": "Advanced Fabric 真实证据的公开视图，保护隐私：只包含计数、状态和哈希标识。", "url": "https://advfab.org/zh-CN/snapshot/", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "AdvFab", "url": "https://advfab.org/"}, "about": {"@type": "SoftwareSourceCode", "name": "AdvFab", "codeRepository": "https://github.com/pillars-infra/advanced-fabrics-core", "license": "https://www.apache.org/licenses/LICENSE-2.0"}}</script>
+</head>
+<body class="wiki-page">
+<div class="shell">
+<re8ch-navigator product="advfab" brand="AdvFab" locale="zh-CN" home-href="/zh-CN/" links='[{"label": "模型", "href": "#model"}, {"label": "快照", "href": "#snapshot"}, {"label": "评估", "href": "#assessments"}, {"label": "隐私", "href": "#privacy"}]' language-options='[{"label": "English", "value": "en", "href": "/snapshot/"}, {"label": "简体中文", "value": "zh-CN", "href": "/zh-CN/snapshot/"}]' language-mode="available" extra-actions='[]'></re8ch-navigator>
+<main class="wrap">
+    <section class="wiki-hero">
+      <div><p class="eyebrow">ADVFAB · 现场证据</p><h1>一张可以<br>推理的网络。</h1><p class="lead">概念、运行语义，以及 Advanced Fabric Headlamp 插件所检查证据的公开投影。指南和参考资料在 <a href="/zh-CN/handbook/">Wiki</a>。</p></div>
+      <aside class="snapshot-stamp" aria-label="快照来源"><span class="pulse" aria-hidden="true"></span><p>脱敏的集群快照</p><strong id="snapshot-time">加载中…</strong><small id="cluster-hash">集群指纹不可用</small></aside>
+    </section>
+    <section class="wiki-layout">
+      <nav class="wiki-toc" aria-label="本页章节"><span>本页内容</span><a href="#model">证据模型</a><a href="#snapshot">现场快照</a><a href="#assessments">路径评估</a><a href="#privacy">隐私约定</a></nav>
+      <div class="wiki-content">
+        <section id="model" class="wiki-section">
+          <p class="section-index">01 / 模型</p><h2>网络现实先成为证据，再成为评分。</h2><p>Advanced Fabric 不直接给网络打分。采集器产生带版本的测量；测量成为有范围的证据；只有相互兼容的证据才会进入评估。</p>
+          <div class="flow" aria-label="证据处理模型"><div><b>现实</b><span>路由 · 对端 · 探测</span></div><i>→</i><div><b>测量</b><span>带版本的定义</span></div><i>→</i><div><b>证据</b><span>有范围、有时限</span></div><i>→</i><div><b>O / S / I</b><span>最优性 · 稳定性 · 影响</span></div></div>
+          <div class="definition-grid"><article><span>O</span><h3>相对最优性</h3><p>只把当前路径与同一范围、同一时间窗口内测得的可行替代路径比较。</p></article><article><span>S</span><h3>时间不变性</h3><p>在明确的时间窗口内跟踪方差、丢包突发、BGP 抖动和路由抖动。</p></article><article><span>I</span><h3>干预影响</h3><p>把观察到的结果，和对拟议或已完成变更的假设分开。</p></article></div>
+        </section>
+        <section id="snapshot" class="wiki-section">
+          <p class="section-index">02 / 现场快照</p><div class="section-heading"><div><h2>Headlamp 能看到什么。</h2><p>这个静态公开投影只包含计数和哈希标识。它不是控制面，也无法查询集群。</p></div><span class="read-only">只读</span></div>
+          <div id="metrics" class="metric-grid" aria-live="polite"><p>正在加载脱敏证据…</p></div>
+          <div class="state-panel"><div><h3>路径评估状态</h3><div id="assessment-states" class="bars"></div></div><div><h3>观察片段</h3><div id="episode-states" class="bars"></div><p class="note" id="episode-note"></p></div></div>
+        </section>
+        <section id="assessments" class="wiki-section">
+          <p class="section-index">03 / 路径评估</p><div class="section-heading"><div><h2>给出证据，不暴露拓扑。</h2><p>每一行对应一个 Headlamp 可见的评估。来源名称在发布前被替换为稳定、按域隔离的哈希。</p></div></div>
+          <div class="table-wrap"><table><thead><tr><th>私有 ID</th><th>状态</th><th>节点</th><th>路径</th><th>证据</th><th>观察时间</th></tr></thead><tbody id="assessment-rows"></tbody></table></div>
+        </section>
+        <section id="privacy" class="wiki-section privacy-panel">
+          <p class="section-index">04 / 隐私约定</p><h2>公开内容靠推导产生，而不是靠涂黑。</h2>
+          <div class="privacy-grid"><div><h3>会公开</h3><ul><li>资源和状态的汇总计数</li><li>就绪布尔值和证据计数</li><li>观察时间戳</li><li>12 位 SHA-256 指纹</li></ul></div><div><h3>从不公开</h3><ul><li>节点、对端、命名空间或资源名称</li><li>IP 地址、前缀、接口或 AS 路径</li><li>UID、资源版本、标签或注解</li><li>密钥、凭据、日志或 Kubernetes 对象正文</li></ul></div></div>
+          <p class="hash-explainer"><b>哈希构造：</b><code>SHA-256("advfab.org/public-v1\0" + identifier)[0:12]</code>。域隔离保证这些指纹不会与其他发布物的哈希相匹配。短哈希是化名而非匿名，所以低熵标识会直接省略，而不是哈希后发布。</p>
+        </section>
+      </div>
+    </section>
+</main>
+<re8ch-footer locale="zh-CN" language-options='[{"label": "English", "value": "en", "href": "/snapshot/"}, {"label": "简体中文", "value": "zh-CN", "href": "/zh-CN/snapshot/"}]' language-mode="available" brand-logo="https://brand-assets.re8ch.com/SVG/logo.svg"></re8ch-footer>
+</div>
+</body>
+</html>
