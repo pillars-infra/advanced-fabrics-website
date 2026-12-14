@@ -1,0 +1,28 @@
+{
+  "product": "advfab",
+  "brand": "AdvFab",
+  "repo": "pillars-infra/advanced-fabrics-core",
+  "domain": "advfab.org",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "assetVersion": "20261214-live-1",
+  "home": {"en": "", "zh-CN": "zh-CN/"},
+  "paths": {"wiki": "handbook/", "community": "community/"},
+  "nav": [
+    {"label": "Overview", "href": ""},
+    {"label": "Wiki", "href": "handbook/"},
+    {"label": "Community", "href": "community/"},
+    {"label": "Snapshot", "href": "wiki/"},
+    {"label": "GitHub", "href": "https://github.com/pillars-infra/advanced-fabrics-core"}
+  ],
+  "staticPaths": ["", "zh-CN/", "wiki/"],
+  "alternates": {
+    "": {"en": "", "zh-CN": "zh-CN/", "x-default": ""},
+    "zh-CN/": {"en": "", "zh-CN": "zh-CN/", "x-default": ""}
+  },
+  "discussions": {
+    "categories": ["Announcements", "Q&A", "Ideas", "Show and tell", "Polls"],
+    "excludeMarkers": ["agenttown-dispatch"],
+    "limit": 12
+  },
+  "releases": {"limit": 6}
+}

@@ -1,6 +1,5 @@
 # advfab.org
 
-Static, dependency-free source for the Advanced Fabrics project website. Cloudflare Pages publishes this repository with `/` as the output directory and no build command.
 Source for advfab.org
 
 The pages share one light design system with the Public Edge and Among Clusters
@@ -21,3 +20,29 @@ Identifiers use `SHA-256("advfab.org/public-v1\\0" + identifier)` truncated to
 12 hexadecimal characters. Low-entropy identifiers that could be guessed must
 be omitted instead of hashed. Refreshes must use the reviewed platform read API,
 perform projection in memory, and inspect the resulting diff before commit.
+
+## Live Wiki and community pages
+
+`scripts/build-live.mjs` copies these static pages into `_site/` and adds pages
+generated from [advanced-fabrics-core](https://github.com/pillars-infra/advanced-fabrics-core)
+at build time:
+
+| Path | Source |
+| --- | --- |
+| `/handbook/` | the core repository's [GitHub Wiki](https://github.com/pillars-infra/advanced-fabrics-core/wiki), one crawlable page per Wiki page (`/wiki/` stays the evidence snapshot) |
+| `/community/` | GitHub Discussions in public categories and the latest Releases |
+| `/sitemap.xml`, `/robots.txt`, `/CNAME`, `/live.json` | generated for `advfab.org` |
+
+GitHub Pages deploys `_site/` from the `pages` workflow on every push to `main`,
+every three hours, on `workflow_dispatch` and on `repository_dispatch`. Pull
+requests run the same build and checks without deploying. Markdown is rendered
+with raw HTML escaped, and the build fails if generated pages contain private
+addresses or key material, so the last good deployment stays live.
+
+## Domain
+
+`advfab.org`, `www.advfab.org` are proxied CNAMEs in Cloudflare that reach
+GitHub Pages. The Pages custom domain and the workflow build source are declared
+in `re8ch/service-backend` `operations/github-presence/presence.yaml`.
+
+Local build: `node --test scripts/test-live.mjs && node scripts/build-live.mjs`.
