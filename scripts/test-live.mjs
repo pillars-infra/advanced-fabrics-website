@@ -81,3 +81,19 @@ test('translations pair with their page and every page has both languages (websi
   assert.deepEqual(pages.map(p => [p.name, p.slug, p.zh?.title || null]), [['Home', '', null], ['Study', 'study', '研究'], ['Only', 'only', '仅中文']]);
   assert.deepEqual(LOCALES, ['en', 'zh-CN']);
 });
+
+test('live snapshots must keep the public boundary', async () => {
+  const { validSnapshot } = await import('./build-live.mjs');
+  const { readFileSync } = await import('node:fs');
+  const good = JSON.parse(readFileSync(new URL('../wiki/data/cluster-snapshot.json', import.meta.url), 'utf8'));
+  assert.equal(validSnapshot(good), true);
+  const clone = () => JSON.parse(JSON.stringify(good));
+  const bad = [
+    d => { d.pathAssessments[0].id = 'node-r640'; },
+    d => { d.privacy.rawIdentifiersPublished = true; },
+    d => { d.totals.pathAssessments += 1; },
+    d => { d.extra = { peer: '192.168.1.1' }; },
+    d => { d.source.cluster = 're8ch-k3s'; },
+  ];
+  for (const mutate of bad) { const d = clone(); mutate(d); assert.equal(validSnapshot(d), false); }
+});
