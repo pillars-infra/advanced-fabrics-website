@@ -2,4 +2,4 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://brand-assets.re8ch.com; style-src 'self' https://brand-assets.re8ch.com; style-src-attr 'unsafe-inline'; img-src 'self' data: https://brand-assets.re8ch.com; connect-src 'self' https://api.github.com https://flux-status.re8ch.com https://brand-assets.re8ch.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://brand-assets.re8ch.com; style-src 'self' https://brand-assets.re8ch.com; style-src-attr 'unsafe-inline'; img-src 'self' data: https://brand-assets.re8ch.com; connect-src 'self' https://api.github.com https://pillars-infra.github.io https://brand-assets.re8ch.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
