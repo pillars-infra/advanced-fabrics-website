@@ -97,3 +97,22 @@ test('live snapshots must keep the public boundary', async () => {
   ];
   for (const mutate of bad) { const d = clone(); mutate(d); assert.equal(validSnapshot(d), false); }
 });
+
+test('the snapshot page only renders a live view that keeps the public boundary', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../wiki/wiki.js', import.meta.url), 'utf8');
+  const body = src.slice(src.indexOf('const ID ='), src.indexOf('async function fetchSnapshot'));
+  const validLive = new Function(`${body}; return validLive;`)();
+  const good = JSON.parse(readFileSync(new URL('../wiki/data/cluster-snapshot.json', import.meta.url), 'utf8'));
+  good.generatedAt = '2026-12-14T13:37:56Z'; // the live service emits UTC seconds
+  assert.equal(validLive(good), true);
+  const clone = () => JSON.parse(JSON.stringify(good));
+  for (const mutate of [
+    d => { d.pathAssessments[0].id = 'node-r640'; },
+    d => { d.pathAssessments[0].state = '<img src=x onerror=alert(1)>'; },
+    d => { d.stateDistribution.pathAssessments['<b>'] = 1; },
+    d => { d.privacy.rawIdentifiersPublished = true; },
+    d => { d.totals.pathAssessments += 1; },
+    d => { d.generatedAt = '2026-12-14T13:37:00.5Z'; },
+  ]) { const d = clone(); mutate(d); assert.equal(validLive(d), false); }
+});

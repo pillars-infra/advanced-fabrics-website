@@ -78,9 +78,5 @@
   },
   "releases": {
     "limit": 6
-  },
-  "snapshot": {
-    "url": "https://pillars-infra.github.io/network-gitops/customer-network/advfab-snapshot.json",
-    "path": "wiki/data/cluster-snapshot.json"
   }
 }
