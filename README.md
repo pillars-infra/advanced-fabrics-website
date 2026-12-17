@@ -30,7 +30,7 @@ at build time:
 | Path | Source |
 | --- | --- |
 | `/handbook/` | the core repository's [GitHub Wiki](https://github.com/pillars-infra/advanced-fabrics-core/wiki), one crawlable page per Wiki page (`/wiki/` stays the evidence snapshot) |
-| `/community/` | GitHub Discussions in public categories and the latest Releases |
+| `/community/` | Live public GitHub Discussions, commits, issues, organization projects and releases |
 | `/sitemap.xml`, `/robots.txt`, `/CNAME`, `/live.json` | generated for `advfab.org` |
 
 GitHub Pages deploys `_site/` from the `pages` workflow on every push to `main`,
