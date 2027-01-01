@@ -4,8 +4,8 @@ Source for advfab.org
 
 The pages share one light design system with the Public Edge and Among Clusters
 sites (`styles.css`, `boot.js`, `site.js`) and load the shared header and
-footer from `shell/` (see below); `_headers` also allows the contact card in
-the CSP. `fabric.js` draws the home-page evidence fabric from
+footer from `shell/` (see below); `_headers` allows only
+this site in the CSP. `fabric.js` draws the home-page evidence fabric from
 `wiki/data/cluster-snapshot.json`.
 
 ## Public AdvFab snapshot
