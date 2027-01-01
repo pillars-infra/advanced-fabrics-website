@@ -3,8 +3,8 @@
 Source for advfab.org
 
 The pages share one light design system with the Public Edge and Among Clusters
-sites (`styles.css`, `boot.js`, `site.js`) and load the RE8CH navigator and
-footer web components from `brand-assets.re8ch.com`, which `_headers` allows in
+sites (`styles.css`, `boot.js`, `site.js`) and load the shared header and
+footer from `shell/` (see below); `_headers` also allows the contact card in
 the CSP. `fabric.js` draws the home-page evidence fabric from
 `wiki/data/cluster-snapshot.json`.
 
@@ -38,6 +38,21 @@ every three hours, on `workflow_dispatch` and on `repository_dispatch`. Pull
 requests run the same build and checks without deploying. Markdown is rendered
 with raw HTML escaped, and the build fails if generated pages contain private
 addresses or key material, so the last good deployment stays live.
+
+## Header and footer
+
+`shell/` holds the header, the footer and the product icons of the Pillars sites. They are
+built files and are served from this domain, so the page needs no other host for them. Do
+not edit them here. The source and the build are in
+[brand-assets](https://github.com/biziops/brand-assets#header-and-footer-for-sites-of-other-brands):
+
+```sh
+node scripts/build-site-shell.mjs shells/pillars.json ../advanced-fabrics-website/shell
+```
+
+`node scripts/check-shell.mjs _site` checks that they are unchanged and that no page takes
+its header, footer, icons or links from elsewhere. The site build adds their version to
+every address, so browsers pick up a new one at once.
 
 ## Domain
 
